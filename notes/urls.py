@@ -1,7 +1,8 @@
 from rest_framework.routers import DefaultRouter
-from .views import NoteViewSet
+from django.urls import path
+from .views import NoteViewSet, RegisterView
 
 router = DefaultRouter()
 router.register('notes', NoteViewSet, basename='note')
 
-urlpatterns = router.urls
+urlpatterns = [path('auth/register/', RegisterView.as_view(), name='register')] + router.urls
